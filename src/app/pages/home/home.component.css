@@ -1,0 +1,14 @@
+.cv-btn {
+  color: #fff;
+  border: 2px solid var(--accent-2, #f5a623);
+  background: transparent;
+  transition: all 0.3s ease-in-out;
+  z-index: 100;
+  position: relative;
+}
+
+.cv-btn:hover {
+  background: var(--accent-2, #f5a623);
+  border-color: var(--accent-2, #f5a623);
+  color: #050d18;
+}

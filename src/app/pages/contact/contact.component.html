@@ -30,7 +30,10 @@
       </div>
 
       <div class="col-lg-7 d-flex align-items-stretch">
-        <form class="php-email-form w-100" #contactForm="ngForm" (ngSubmit)="submitForm()">
+        <form class="php-email-form w-100" name="contact" #contactForm="ngForm" (ngSubmit)="submitForm()">
+          <p class="d-none">
+            <label>Don't fill this out if you're human: <input name="bot-field" [(ngModel)]="botField"></label>
+          </p>
           <div class="row">
             <div class="form-group col-md-6">
               <input type="text" name="name" class="form-control" placeholder="Your name"
@@ -50,7 +53,12 @@
               [(ngModel)]="form.message" required></textarea>
           </div>
           <div class="text-center">
-            <button type="submit" [disabled]="contactForm.invalid">Send Message</button>
+            <div *ngIf="submitting" class="loading">Sending</div>
+            <div *ngIf="submitError" class="error-message">
+              Something went wrong. Please email me directly at essmairia.kaled&#64;gmail.com.
+            </div>
+            <div *ngIf="submitted" class="sent-message">Your message has been sent. Thank you!</div>
+            <button *ngIf="!submitted" type="submit" [disabled]="contactForm.invalid || submitting">Send Message</button>
           </div>
         </form>
       </div>

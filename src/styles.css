@@ -1,6 +1,16 @@
 /* Global style overrides can go here.
    The bulk of the template styling lives in assets/css/style.css
    (loaded via angular.json) so it can be edited independently of Angular. */
+:root {
+  /* Brand palette: indigo/violet primary with a warm amber accent,
+     replacing the stock template's default cyan-blue. */
+  --accent: #5b4fe8;
+  --accent-dark: #3c31b0;
+  --accent-light: #8f86f0;
+  --accent-2: #f5a623;
+  --ink: #211d3d;
+}
+
 html {
   scroll-behavior: smooth;
 }

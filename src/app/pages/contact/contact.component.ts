@@ -6,8 +6,6 @@ import { Component } from '@angular/core';
   styleUrls: ['./contact.component.css']
 })
 export class ContactComponent {
- private readonly toEmail = 'essmairia.kaled@gmail.com';
-
   form = {
     name: '',
     email: '',
@@ -15,20 +13,45 @@ export class ContactComponent {
     message: ''
   };
 
+  /** Honeypot field: real users never fill this in, bots often do. */
+  botField = '';
+
+  submitting = false;
+  submitted = false;
+  submitError = false;
+
   submitForm(): void {
-    const body = [
-      `Name: ${this.form.name}`,
-      `Email: ${this.form.email}`,
-      '',
-      this.form.message
-    ].join('\n');
+    this.submitting = true;
+    this.submitted = false;
+    this.submitError = false;
 
-    const url =
-      'https://mail.google.com/mail/?view=cm&fs=1' +
-      `&to=${encodeURIComponent(this.toEmail)}` +
-      `&su=${encodeURIComponent(this.form.subject)}` +
-      `&body=${encodeURIComponent(body)}`;
+    const data: Record<string, string> = {
+      'form-name': 'contact',
+      'bot-field': this.botField,
+      ...this.form
+    };
 
-    window.open(url, '_blank', 'noopener');
+    const body = Object.keys(data)
+      .map(key => `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`)
+      .join('&');
+
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body
+    })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`Form submission failed with status ${response.status}`);
+        }
+        this.submitted = true;
+        this.form = { name: '', email: '', subject: '', message: '' };
+      })
+      .catch(() => {
+        this.submitError = true;
+      })
+      .finally(() => {
+        this.submitting = false;
+      });
   }
 }

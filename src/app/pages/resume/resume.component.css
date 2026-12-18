@@ -1,0 +1,15 @@
+.competencies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.competencies .tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 50px;
+  background: #f0eefd;
+  color: var(--accent-dark, #3c31b0);
+  font-size: 13px;
+  font-weight: 600;
+}

@@ -1,0 +1,14 @@
+/* The shared stylesheet hides these by default (the original template toggled
+   them with jQuery); since *ngIf only puts them in the DOM when needed, force
+   them visible whenever that happens. */
+.php-email-form .loading,
+.php-email-form .error-message,
+.php-email-form .sent-message {
+  display: block;
+}
+
+/* The shared stylesheet's .error-message is green (a leftover from the
+   original jQuery template); an error should read as an error. */
+.php-email-form .error-message {
+  background: #dc3545;
+}
