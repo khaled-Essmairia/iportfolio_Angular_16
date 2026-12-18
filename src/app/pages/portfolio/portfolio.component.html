@@ -21,9 +21,14 @@
         <div class="portfolio-wrap">
           <img [src]="item.image" class="img-fluid" alt="">
           <div class="portfolio-links">
-            <a [href]="item.image" data-gallery="portfolioGallery" class="portfolio-lightbox" [title]="item.title"><i class="bx bx-plus"></i></a>
-            <a [routerLink]="['/portfolio', item.id]" title="More Details"><i class="bx bx-link"></i></a>
+            <a [href]="item.image" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Preview image"><i class="bx bx-plus"></i></a>
           </div>
+        </div>
+        <div class="portfolio-info">
+          <h4>{{ item.title }}</h4>
+          <a [routerLink]="['/portfolio', item.id]" class="details-link">
+            View Project Details <i class="bx bx-right-arrow-alt"></i>
+          </a>
         </div>
       </div>
     </div>
