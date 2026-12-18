@@ -6,6 +6,8 @@ import { Component } from '@angular/core';
   styleUrls: ['./contact.component.css']
 })
 export class ContactComponent {
+  private readonly toEmail = 'essmairia.kaled@gmail.com';
+
   form = {
     name: '',
     email: '',
@@ -18,12 +20,12 @@ export class ContactComponent {
 
   submitting = false;
   submitted = false;
-  submitError = false;
+  fallback = false;
 
   submitForm(): void {
     this.submitting = true;
     this.submitted = false;
-    this.submitError = false;
+    this.fallback = false;
 
     const data: Record<string, string> = {
       'form-name': 'contact',
@@ -48,10 +50,29 @@ export class ContactComponent {
         this.form = { name: '', email: '', subject: '', message: '' };
       })
       .catch(() => {
-        this.submitError = true;
+        this.openEmailFallback();
+        this.fallback = true;
       })
       .finally(() => {
         this.submitting = false;
       });
+  }
+
+  /** If the Netlify Forms submission fails, open a pre-filled Gmail compose window instead. */
+  private openEmailFallback(): void {
+    const body = [
+      `Name: ${this.form.name}`,
+      `Email: ${this.form.email}`,
+      '',
+      this.form.message
+    ].join('\n');
+
+    const url =
+      'https://mail.google.com/mail/?view=cm&fs=1' +
+      `&to=${encodeURIComponent(this.toEmail)}` +
+      `&su=${encodeURIComponent(this.form.subject)}` +
+      `&body=${encodeURIComponent(body)}`;
+
+    window.open(url, '_blank', 'noopener');
   }
 }

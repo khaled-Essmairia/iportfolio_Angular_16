@@ -2,13 +2,16 @@
    them with jQuery); since *ngIf only puts them in the DOM when needed, force
    them visible whenever that happens. */
 .php-email-form .loading,
-.php-email-form .error-message,
-.php-email-form .sent-message {
+.php-email-form .sent-message,
+.php-email-form .fallback-message {
   display: block;
 }
 
-/* The shared stylesheet's .error-message is green (a leftover from the
-   original jQuery template); an error should read as an error. */
-.php-email-form .error-message {
-  background: #dc3545;
+.php-email-form .fallback-message {
+  color: #fff;
+  background: var(--accent-2, #f5a623);
+  text-align: left;
+  padding: 15px;
+  font-weight: 600;
+  margin-bottom: 15px;
 }

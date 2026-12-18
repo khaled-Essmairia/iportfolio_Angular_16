@@ -54,8 +54,9 @@
           </div>
           <div class="text-center">
             <div *ngIf="submitting" class="loading">Sending</div>
-            <div *ngIf="submitError" class="error-message">
-              Something went wrong. Please email me directly at essmairia.kaled&#64;gmail.com.
+            <div *ngIf="fallback" class="fallback-message">
+              We couldn't submit this directly, so we opened a pre-filled email in a new tab &ndash;
+              just hit send there. If nothing opened, email me directly at essmairia.kaled&#64;gmail.com.
             </div>
             <div *ngIf="submitted" class="sent-message">Your message has been sent. Thank you!</div>
             <button *ngIf="!submitted" type="submit" [disabled]="contactForm.invalid || submitting">Send Message</button>
